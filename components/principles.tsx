@@ -2,7 +2,6 @@
 
 import { type ReactNode } from "react";
 import {
-  Sparkles,
   Users,
   HeartHandshake,
   Globe2,

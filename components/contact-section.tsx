@@ -2,7 +2,7 @@
 
 import { type ReactNode } from "react";
 import { motion } from "motion/react";
-import { Check, ChevronDown, MapPin, Phone, Linkedin } from "lucide-react";
+import { ChevronDown, MapPin, Phone, Linkedin } from "lucide-react";
 
 
 export function ContactSection(): ReactNode {

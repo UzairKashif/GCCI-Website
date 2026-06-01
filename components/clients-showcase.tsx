@@ -26,7 +26,7 @@ const clients: Client[] = [
   { src: "/clients/bp.png", name: "BP" },
   { src: "/clients/chevron.png", name: "Chevron" },
   { src: "/clients/exxon.png", name: "Exxon Mobil" },
-  { src: "/clients/bechtel.svg", name: "Bechtel" },
+  { src: "/clients/bechtel.png", name: "Bechtel" },
 ];
 
 export function ClientsShowcase(): ReactNode {

@@ -27,7 +27,7 @@ const clients: Client[] = [
   { src: "/clients/bp.png", alt: "BP" },
   { src: "/clients/chevron.png", alt: "Chevron" },
   { src: "/clients/exxon.png", alt: "Exxon Mobil" },
-  // { src: "/clients/bechtel.svg", alt: "Bechtel" },
+  { src: "/clients/bechtel.png", alt: "Bechtel" },
 ];
 
 function LogoCard({ client }: { client: Client }): ReactNode {
