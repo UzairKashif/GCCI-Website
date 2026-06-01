@@ -181,7 +181,7 @@ export function LogoLoop({
                       {item.node}
                     </a>
                   ) : (
-                    <span className="inline-flex items-center opacity-60">
+                    <span className="inline-flex items-center">
                       {item.node}
                     </span>
                   )}

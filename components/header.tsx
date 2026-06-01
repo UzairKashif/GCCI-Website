@@ -2,6 +2,8 @@
 
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import Image from "next/image";
+import Link from "next/link";
 import {
   useState,
   useRef,
@@ -21,55 +23,49 @@ type NavItem = {
 
 const navLinks: NavItem[] = [
   {
-    label: "Personal",
+    label: "About",
+    href: "/#about",
+  },
+  {
+    label: "Areas of Operation",
+    href: "/#areas",
+  },
+  {
+    label: "Sectors",
     hasDropdown: true,
     items: [
-      { label: "Accounts", description: "Everyday spending and savings" },
-      { label: "Cards", description: "Virtual and physical cards" },
-      { label: "Transfers", description: "Send money globally, instantly" },
-      { label: "Crypto", description: "Buy, sell, and hold crypto" },
+      {
+        label: "Infrastructure & Buildings",
+        description: "Turnkey mega construction projects",
+      },
+      {
+        label: "Energy",
+        description: "Upstream, midstream and downstream",
+      },
+      {
+        label: "Defence & Security",
+        description: "Procurement and construction for defence",
+      },
     ],
     promo: {
-      title: "Get your free card",
+      title: "An EPC Contractor",
       description:
-        "Open an account in minutes and get a free debit card delivered.",
-      href: "#",
+        "Engineering, Procurement and Construction across the Middle East and Africa.",
+      href: "/#sectors",
     },
   },
   {
-    label: "Business",
-    hasDropdown: true,
-    items: [
-      { label: "Business Accounts", description: "Manage company finances" },
-      { label: "Corporate Cards", description: "Employee expense cards" },
-      { label: "Invoicing", description: "Create and send invoices" },
-      { label: "Payroll", description: "Pay your team worldwide" },
-    ],
-    promo: {
-      title: "Business banking",
-      description: "Open a business account with no monthly fees.",
-      href: "#",
-    },
+    label: "Services",
+    href: "/#services",
   },
   {
-    label: "Pricing",
-    href: "#",
+    label: "Clients",
+    href: "/clients",
   },
-  {
-    label: "Company",
-    hasDropdown: true,
-    items: [
-      { label: "About us", description: "Our story and mission" },
-      { label: "Careers", description: "Join our growing team" },
-      { label: "Press", description: "News and media resources" },
-      { label: "Security", description: "How we keep you safe" },
-    ],
-    promo: {
-      title: "We're hiring",
-      description: "Join 8,000+ people building the future of finance.",
-      href: "#",
-    },
-  },
+  // {
+  //   label: "Contact Us",
+  //   href: "/contact",
+  // },
 ];
 
 const ease = [0.23, 1, 0.32, 1] as const;
@@ -177,9 +173,9 @@ function DesktopDropdown({
                 >
                   <div className="min-w-56">
                     {items.map((item) => (
-                      <a
+                      <Link
                         key={item.label}
-                        href="#"
+                        href="/#sectors"
                         className="block px-4 py-4 rounded-xl hover:bg-muted transition-colors"
                       >
                         <div className="text-sm font-medium text-foreground">
@@ -188,7 +184,7 @@ function DesktopDropdown({
                         <div className="text-xs text-muted-foreground mt-0.5">
                           {item.description}
                         </div>
-                      </a>
+                      </Link>
                     ))}
                   </div>
                   {promo && (
@@ -268,14 +264,14 @@ function MobileExpandable({
           >
             <div className="pb-2 space-y-1">
               {items.map((item) => (
-                <a
+                <Link
                   key={item.label}
-                  href="#"
+                  href="/#sectors"
                   className="block py-2 text-sm text-foreground/80 hover:text-foreground"
                   onClick={onClose}
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
             </div>
           </motion.div>
@@ -335,18 +331,21 @@ export function Header(): ReactNode {
       <header className="hidden lg:block fixed top-0 left-0 right-0 z-1003 mix-blend-exclusion">
         <div className="mx-auto flex h-20 w-full items-center justify-between px-6 sm:px-8">
           <motion.a
-            href="#"
+            href="/"
             className="flex items-center gap-2"
             aria-label="Home"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1, ease }}
           >
-            <div
-              className="w-6 h-6 rounded-full bg-white"
-              aria-hidden="true"
+            <Image
+              src="/gcc-logo-white.png"
+              alt="Global Consolidated Contractors International"
+              width={631}
+              height={237}
+              priority
+              className="h-11 w-auto"
             />
-            <span className="text-lg font-semibold text-white">finaro</span>
           </motion.a>
 
           <motion.nav
@@ -386,16 +385,10 @@ export function Header(): ReactNode {
             transition={{ duration: 0.5, delay: 0.3, ease }}
           >
             <a
-              href="#"
+              href="/contact"
               className="px-5 py-2.5 text-sm font-semibold tracking-tighter text-black bg-white rounded-full hover:bg-white/90 transition-colors"
             >
-              Log in
-            </a>
-            <a
-              href="#"
-              className="px-5 py-2.5 text-sm font-semibold tracking-tighter text-white border border-white rounded-full hover:bg-white/10 transition-colors"
-            >
-              Sign up
+              Contact Us
             </a>
           </motion.div>
         </div>
@@ -404,18 +397,21 @@ export function Header(): ReactNode {
       <header className="lg:hidden fixed top-0 left-0 right-0 z-1003 mix-blend-exclusion">
         <div className="mx-auto flex h-16 w-full items-center justify-between px-6 sm:px-8">
           <motion.a
-            href="#"
+            href="/"
             className="flex items-center gap-2"
             aria-label="Home"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1, ease }}
           >
-            <div
-              className="w-6 h-6 rounded-full bg-white"
-              aria-hidden="true"
+            <Image
+              src="/gcc-logo-white.png"
+              alt="Global Consolidated Contractors International"
+              width={631}
+              height={237}
+              priority
+              className="h-9 w-auto"
             />
-            <span className="text-lg font-semibold text-white">finaro</span>
           </motion.a>
           <motion.button
             className="p-2 -mr-2"
@@ -441,20 +437,20 @@ export function Header(): ReactNode {
             className="lg:hidden fixed top-0 left-0 right-0 z-1004 bg-background"
           >
             <div className="flex h-16 w-full items-center justify-between px-6 sm:px-8">
-              <a
-                href="#"
+              <Link
+                href="/"
                 className="flex items-center gap-2"
                 aria-label="Home"
                 onClick={closeMobileMenu}
               >
-                <div
-                  className="w-6 h-6 rounded-full bg-foreground"
-                  aria-hidden="true"
+                <Image
+                  src="/gcc-logo-white.png"
+                  alt="Global Consolidated Contractors International"
+                  width={631}
+                  height={237}
+                  className="h-9 w-auto invert dark:invert-0"
                 />
-                <span className="text-lg font-semibold text-foreground">
-                  finaro
-                </span>
-              </a>
+              </Link>
               <button
                 className="p-2 -mr-2"
                 onClick={() => setMobileMenuOpen(false)}
@@ -496,18 +492,11 @@ export function Header(): ReactNode {
 
               <div className="flex flex-col gap-3 pt-6">
                 <a
-                  href="#"
+                  href="/contact"
                   className="w-full py-3 text-center text-sm font-medium tracking-tight text-background bg-foreground rounded-full hover:bg-foreground/90 transition-colors"
                   onClick={closeMobileMenu}
                 >
-                  Log in
-                </a>
-                <a
-                  href="#"
-                  className="w-full py-3 text-center text-sm font-medium tracking-tight text-foreground border border-border rounded-full hover:bg-muted transition-colors"
-                  onClick={closeMobileMenu}
-                >
-                  Sign up
+                  Contact Us
                 </a>
               </div>
             </nav>

@@ -5,7 +5,6 @@ import { FeatureHighlight } from "@/components/feature-highlight";
 import { FinalCTA } from "@/components/final-cta";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
-import { Pricing } from "@/components/pricing";
 import { Principles } from "@/components/principles";
 import { Stats } from "@/components/stats";
 import { TestimonialsSlider } from "@/components/testimonials-slider";
@@ -15,7 +14,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = createMetadata({
-  title: `${siteConfig.name} - Modern Banking for Modern Business`,
+  title: `${siteConfig.name} - Reconstruction & EPC Contracting`,
   description: siteConfig.description,
   path: "/",
 });
@@ -31,7 +30,6 @@ export default function HomePage(): ReactNode {
         <Principles />
         <Stats />
         <TestimonialsSlider />
-        <Pricing />
         <FAQ />
         <BlogShowcase />
         <FinalCTA />

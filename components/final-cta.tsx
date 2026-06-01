@@ -223,7 +223,7 @@ export function FinalCTA(): ReactNode {
   }, [isDark]);
 
   return (
-    <section className="relative w-full min-h-[20vh] flex items-center justify-center overflow-hidden">
+    <section id="contact" className="relative w-full min-h-[20vh] flex items-center justify-center overflow-hidden scroll-mt-20">
       <div
         ref={containerRef}
         className="absolute inset-0 z-0"
@@ -235,10 +235,22 @@ export function FinalCTA(): ReactNode {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease }}
-          className="text-4xl md:text-5xl max-w-md mx-auto font-medium font-serif text-foreground leading-tight"
+          className="text-4xl md:text-5xl max-w-xl mx-auto font-medium font-serif text-foreground leading-tight"
         >
-          Start your financial journey today
+          Let&apos;s rebuild communities together
         </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.15, ease }}
+          className="mt-5 text-foreground/70 max-w-md mx-auto"
+        >
+          27th Floor, Millbank Tower, 21-24 Millbank, London, England, SW1P 4QP
+          <br />
+          +44 (0)207 499 9982
+        </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -248,10 +260,10 @@ export function FinalCTA(): ReactNode {
           className="mt-10"
         >
           <a
-            href="#"
+            href="/contact"
             className="inline-flex items-center px-8 py-4 bg-foreground text-background rounded-full text-sm font-medium hover:bg-foreground/90 active:scale-[0.97] transition-all duration-150"
           >
-            Get started free
+            Contact Us
           </a>
         </motion.div>
       </div>

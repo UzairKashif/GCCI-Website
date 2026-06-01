@@ -1,42 +1,37 @@
 "use client";
 
 import { type ReactNode } from "react";
+import Image from "next/image";
+import Link from "next/link";
 
 const footerLinks = {
-  product: {
-    title: "Product",
-    links: [
-      { label: "Personal", href: "#personal" },
-      { label: "Business", href: "#business" },
-      { label: "Cards", href: "#cards" },
-      { label: "Transfers", href: "#transfers" },
-    ],
-  },
   company: {
     title: "Company",
     links: [
-      { label: "About us", href: "#about" },
-      { label: "Careers", href: "#careers" },
-      { label: "Press", href: "#press" },
-      { label: "Security", href: "#security" },
+      { label: "About", href: "/#about" },
+      { label: "Areas of Operation", href: "/#areas" },
+      { label: "Services", href: "/#services" },
+      { label: "Clients", href: "/clients" },
+      { label: "Contact Us", href: "/contact" },
     ],
   },
-  resources: {
-    title: "Resources",
+  sectors: {
+    title: "Sectors",
     links: [
-      { label: "Help Center", href: "#help" },
-      { label: "Developer API", href: "#api" },
-      { label: "Blog", href: "#blog" },
-      { label: "Community", href: "#community" },
+      { label: "Infrastructure & Buildings", href: "/#sectors" },
+      { label: "Energy", href: "/#sectors" },
+      { label: "Defence & Security", href: "/#sectors" },
+    ],
+  },
+  policies: {
+    title: "Policies",
+    links: [
+      { label: "Environmental Sustainability", href: "#" },
+      { label: "Equality, Diversity & Inclusion", href: "#" },
+      { label: "Health & Safety", href: "#" },
     ],
   },
 };
-
-const legalLinks = [
-  { label: "Privacy Policy", href: "#privacy" },
-  { label: "Terms of Service", href: "#terms" },
-  { label: "Cookie Policy", href: "#cookies" },
-];
 
 export function Footer(): ReactNode {
   return (
@@ -60,14 +55,20 @@ export function Footer(): ReactNode {
           <div className="relative w-full px-8 sm:px-12 py-12">
             <div className="flex flex-col lg:flex-row justify-between gap-12 lg:gap-8">
               <div className="lg:max-w-xs">
-                <a href="#" className="flex items-center gap-2">
-                  <div className="w-6 h-6 rounded-full bg-foreground" />
-                  <span className="text-lg font-semibold text-foreground">
-                    finaro
-                  </span>
-                </a>
+                <Link href="/" className="flex items-center gap-2">
+                  <Image
+                    src="/gcc-logo-white.png"
+                    alt="Global Consolidated Contractors International"
+                    width={631}
+                    height={237}
+                    className="h-8 w-auto invert dark:invert-0"
+                  />
+                </Link>
                 <p className="mt-4 text-sm text-foreground/50 max-w-xs">
-                  © 2026 Finaro Inc. Modern banking for individuals and businesses.
+                  Global Consolidated Contractors International Ltd, 27th Floor, Millbank Tower, 21-24 Millbank, London, England, SW1P 4QP
+                </p>
+                <p className="mt-3 text-sm text-foreground/50">
+                  +44 (0)207 499 9982
                 </p>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 lg:gap-16">
@@ -100,23 +101,17 @@ export function Footer(): ReactNode {
         <div className="relative w-full max-w-270">
           <div className="pt-8 px-8 sm:px-12">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+              <p className="text-sm text-foreground/50">
+                © {new Date().getFullYear()} Global Consolidated Contractors International Ltd.
+              </p>
               <a
-                href="#"
+                href="https://www.linkedin.com/in/global-consolidated-contractors-international-ltd-b5467024a/"
+                target="_blank"
+                rel="noreferrer noopener"
                 className="text-sm text-foreground/70 hover:text-foreground transition-colors"
               >
-                Contact us
+                LinkedIn
               </a>
-              <div className="flex flex-wrap gap-6">
-                {legalLinks.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    className="text-sm text-foreground/50 hover:text-foreground transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </div>
             </div>
           </div>
         </div>

@@ -1,27 +1,27 @@
 import type { Metadata } from "next";
 
 export const siteConfig = {
-  name: "React Bits Pro - Finance Template",
+  name: "GCC International",
   description:
-    "The modern financial platform that grows with you. From personal accounts to enterprise solutions, manage your money with confidence.",
-  url: "https://finaro.com",
+    "Global Consolidated Contractors International is a network of enterprises specialized in reconstruction programs across the Middle East and Africa, operating as an EPC contractor in Infrastructure, Energy and Defence.",
+  url: "https://www.gcc-intl.com",
   ogImage: "/og-image.png",
-  creator: "@finaro",
+  creator: "@gccinternational",
   authors: [
     {
-      name: "Finaro",
-      url: "https://finaro.com",
+      name: "GCC International",
+      url: "https://www.gcc-intl.com",
     },
   ],
   keywords: [
-    "banking",
-    "finance",
-    "fintech",
-    "payments",
-    "business banking",
-    "money transfer",
-    "financial platform",
-    "modern banking",
+    "reconstruction",
+    "EPC contractor",
+    "infrastructure",
+    "energy",
+    "defence",
+    "procurement",
+    "MENA",
+    "construction management",
   ],
 } as const;
 

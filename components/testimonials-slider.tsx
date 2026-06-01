@@ -11,49 +11,36 @@ const TRANSITION_DURATION = 600;
 const CLONE_COUNT = 3;
 const GAP_PX = 24;
 
-type Testimonial = {
+type Location = {
   name: string;
-  role: string;
-  company: string;
+  blurb: string;
   image: string;
-  linkedIn?: string;
 };
 
-const testimonials: Testimonial[] = [
+const testimonials: Location[] = [
   {
-    name: "Sarah Mitchell",
-    role: "CFO",
-    company: "TechFlow Inc",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=500&fit=crop&crop=face",
-    linkedIn: "#",
+    name: "London, UK",
+    blurb:
+      "HQ for upper management and finance. Partners with US, UK and EU registered companies for international initiatives.",
+    image: "/areas/london.png",
   },
   {
-    name: "Marcus Chen",
-    role: "Head of Finance",
-    company: "Nexus Ventures",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=500&fit=crop&crop=face",
-    linkedIn: "#",
+    name: "Washington, D.C., USA",
+    blurb:
+      "Collaborates with the UN to conceive and implement development projects in Africa. Manages partnerships with US suppliers, the DoD, DoS and financial institutions.",
+    image: "/areas/washington.png",
   },
   {
-    name: "Emily Rodriguez",
-    role: "Treasury Director",
-    company: "Global Dynamics",
-    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=500&fit=crop&crop=face",
-    linkedIn: "#",
+    name: "North Africa Branch",
+    blurb:
+      "Serves Egypt, Libya and Morocco. Handles procurement and supply on nationwide initiatives.",
+    image: "/areas/north-africa.png",
   },
   {
-    name: "James Wright",
-    role: "VP of Operations",
-    company: "Summit Capital",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop&crop=face",
-    linkedIn: "#",
-  },
-  {
-    name: "Alexandra Kim",
-    role: "Finance Manager",
-    company: "Horizon Labs",
-    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=500&fit=crop&crop=face",
-    linkedIn: "#",
+    name: "Gulf Branch",
+    blurb:
+      "Regional hub in Doha, Qatar. Serves the UAE, KSA, Qatar and Kuwait.",
+    image: "/areas/gulf.png",
   },
 ];
 
@@ -72,14 +59,6 @@ function useVisibleCount() {
   }, []);
 
   return visibleCount;
-}
-
-function LinkedInIcon() {
-  return (
-    <svg className="w-4 h-4 fill-foreground/60" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-    </svg>
-  );
 }
 
 export function TestimonialsSlider(): ReactNode {
@@ -208,7 +187,8 @@ export function TestimonialsSlider(): ReactNode {
 
   return (
     <section
-      className="relative w-full bg-background py-24 sm:py-32 overflow-hidden"
+      id="areas"
+      className="relative w-full bg-background py-24 sm:py-32 overflow-hidden scroll-mt-20"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -221,7 +201,7 @@ export function TestimonialsSlider(): ReactNode {
             transition={{ duration: 0.6, ease }}
             className="text-3xl sm:text-4xl lg:text-5xl font-medium font-serif leading-tight text-foreground text-center mb-16"
           >
-            Trusted by Finance Leaders
+            Our Areas of Operation
           </motion.h2>
 
           <div className="relative">
@@ -242,12 +222,11 @@ export function TestimonialsSlider(): ReactNode {
                       className="shrink-0 transition-all duration-500"
                       style={{
                         width: cardWidth,
-                        filter: isActive ? "grayscale(0)" : "grayscale(1)",
                         opacity: isActive ? 1 : 0.7,
                       }}
                     >
                       <div className="group">
-                        <div className="relative aspect-4/5 overflow-hidden bg-muted rounded-sm mb-4">
+                        <div className="relative aspect-4/5 overflow-hidden rounded-sm mb-4 bg-muted border border-border">
                           <Image
                             src={testimonial.image}
                             alt={testimonial.name}
@@ -255,24 +234,15 @@ export function TestimonialsSlider(): ReactNode {
                             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                             className="object-cover transition-transform duration-500 group-hover:scale-105"
                           />
-                          <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                          <div className="absolute inset-0 bg-linear-to-t from-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                         </div>
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex-1">
                             <h3 className="text-lg font-medium text-foreground">{testimonial.name}</h3>
-                            <p className="text-sm text-foreground/60 mt-1">
-                              {testimonial.role} at {testimonial.company}
+                            <p className="text-sm text-foreground/60 mt-1 leading-relaxed">
+                              {testimonial.blurb}
                             </p>
                           </div>
-                          {testimonial.linkedIn && (
-                            <a
-                              href={testimonial.linkedIn}
-                              className="shrink-0 p-2 border border-foreground/20 rounded-full hover:bg-foreground/5 transition-colors"
-                              aria-label={`${testimonial.name}'s LinkedIn`}
-                            >
-                              <LinkedInIcon />
-                            </a>
-                          )}
                         </div>
                       </div>
                     </div>

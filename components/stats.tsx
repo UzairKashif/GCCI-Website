@@ -13,10 +13,10 @@ type Stat = {
 };
 
 const stats: Stat[] = [
-  { value: 5, suffix: "B+", prefix: "$", label: "Processed annually" },
-  { value: 99.9, suffix: "%", label: "Uptime guarantee" },
-  { value: 150, suffix: "+", label: "Countries supported" },
-  { value: 2, suffix: "M+", label: "Active users" },
+  { value: 180, suffix: "", label: "Projects" },
+  { value: 212, suffix: "", label: "Subcontractors" },
+  { value: 250, suffix: "", label: "Suppliers" },
+  { value: 2670, suffix: "", label: "Employees" },
 ];
 
 function AnimatedCounter({

@@ -13,29 +13,29 @@ type FAQItem = {
 
 const faqs: FAQItem[] = [
   {
-    question: "How do I open a Finaro account?",
+    question: "Our History",
     answer:
-      "Opening an account takes just a few minutes. Download our app or sign up on our website, verify your identity with a valid ID, and you're ready to go. No minimum deposit required.",
+      "Founded in 2003 in London, UK, we specialise in construction and procurement for exclusive and strategic clients. With deep experience in the MENA region and an understanding of local culture and challenges, we operate branches in the Gulf, North Africa and Delaware, USA. As a registered UN, DoD and DoS supplier, we invest in advanced infrastructure and technology transfers in conflict zones across the humanitarian, defence and energy domains, drawing on more than 20 years of EPC experience.",
   },
   {
-    question: "Are there any hidden fees?",
+    question: "20 Years of Reconstructing the Middle East & North Africa",
     answer:
-      "No hidden fees, ever. We're transparent about our pricing—free personal accounts, no monthly maintenance fees, and real exchange rates for international transfers. You'll always see the exact cost before confirming any transaction.",
+      "Since 2003 we have delivered major projects throughout the MENA region, focusing on education, healthcare, infrastructure and energy. Our services span construction management, procurement, project management, consulting and security, and our work is guided by global political and environmental trends.",
   },
   {
-    question: "How fast are international transfers?",
+    question: "Our Vision for a Powerful MENA Region",
     answer:
-      "Most international transfers arrive instantly or within minutes. In some cases, depending on the destination country and local banking hours, it may take up to 24 hours. You can track your transfer in real-time through the app.",
+      "We are working towards futuristic MENA cities, highly developed economies and rapid industrialisation. We have mobilised a workforce for reconstruction projects throughout the region, partnering with the UN, NATO, the EU, the DoD and the DoS, and combining US, UK and European industry expertise with the MENA workforce.",
   },
   {
-    question: "Is my money safe with Finaro?",
+    question: "Future Outlook",
     answer:
-      "Absolutely. Your deposits are protected up to €100,000 under the European Deposit Insurance Scheme. We use bank-grade encryption, biometric authentication, and 24/7 fraud monitoring to keep your account secure.",
+      "We see a new era of investment opportunities in conflict zones and disaster-affected areas. Through public and private sector joint ventures, we rebuild communities, expanding throughout MENA, optimising the supply chain and bridging the gaps between East and West.",
   },
   {
-    question: "Can I use Finaro for my business?",
+    question: "Our Values",
     answer:
-      "Yes! We offer dedicated business accounts with features like multi-user access, expense management, corporate cards, invoicing, and integrations with popular accounting software. Business accounts have no monthly fees for startups.",
+      "We believe in developing networks: investing in human resources and the power of connecting the right people through a network of global thinkers, seasoned developers and local manpower. We are committed to sustaining humanity, aligned with the UN goals for global prosperity and human sustainability in 2030, with a focus on industrial innovation, safe infrastructure and responsible consumption.",
   },
 ];
 
@@ -107,7 +107,7 @@ export function FAQ(): ReactNode {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="relative w-full bg-background py-24 sm:py-32 overflow-hidden">
+    <section id="about" className="relative w-full bg-background py-24 sm:py-32 overflow-hidden scroll-mt-20">
       <div className="relative mx-auto max-w-7xl px-0 xl:px-12">
         <div className="px-8 sm:px-12">
           <div className="max-w-2xl mb-12">
@@ -118,7 +118,7 @@ export function FAQ(): ReactNode {
               transition={{ duration: 0.6, ease }}
               className="text-3xl sm:text-4xl lg:text-5xl font-medium font-serif leading-tight text-foreground"
             >
-              Frequently asked questions
+              About GCC International
             </motion.h2>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -127,7 +127,7 @@ export function FAQ(): ReactNode {
               transition={{ duration: 0.5, delay: 0.1, ease }}
               className="mt-4 text-foreground/60"
             >
-              Everything you need to know about Finaro.
+              Two decades reconstructing the Middle East and North Africa.
             </motion.p>
           </div>
 
@@ -152,9 +152,9 @@ export function FAQ(): ReactNode {
             transition={{ duration: 0.5, delay: 0.2, ease }}
             className="mt-12 flex flex-col sm:flex-row sm:items-center gap-4"
           >
-            <p className="text-foreground/60">Still have questions?</p>
+            <p className="text-foreground/60">Want to know more about our work?</p>
             <a
-              href="#contact"
+              href="/contact"
               className="group inline-flex items-center gap-2 text-foreground font-medium hover:opacity-70 transition-opacity"
             >
               Get in touch

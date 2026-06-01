@@ -3,11 +3,11 @@
 import { type ReactNode } from "react";
 import {
   Sparkles,
-  Landmark,
-  CreditCard,
-  BarChart3,
+  Users,
+  HeartHandshake,
+  Globe2,
+  Building2,
   ArrowRight,
-  Shield,
 } from "lucide-react";
 import { motion } from "motion/react";
 
@@ -20,20 +20,20 @@ type PrincipleCard = {
 
 const principles: PrincipleCard[] = [
   {
-    icon: <Landmark className="w-12 h-12" strokeWidth={1} />,
-    label: "Bank-grade Infrastructure",
+    icon: <Users className="w-12 h-12" strokeWidth={1} />,
+    label: "Developing Networks",
   },
   {
-    icon: <Shield className="w-12 h-12" strokeWidth={1} />,
-    label: "Regulated & Compliant",
+    icon: <HeartHandshake className="w-12 h-12" strokeWidth={1} />,
+    label: "Sustaining Humanity",
   },
   {
-    icon: <CreditCard className="w-12 h-12" strokeWidth={1} />,
-    label: "Instant Card Controls",
+    icon: <Globe2 className="w-12 h-12" strokeWidth={1} />,
+    label: "Cross-border Collaboration",
   },
   {
-    icon: <BarChart3 className="w-12 h-12" strokeWidth={1} />,
-    label: "Real-time Analytics",
+    icon: <Building2 className="w-12 h-12" strokeWidth={1} />,
+    label: "Local Manpower",
   },
 ];
 
@@ -50,8 +50,7 @@ export function Principles(): ReactNode {
               transition={{ duration: 0.5, ease }}
               className="flex items-center gap-2 mb-6"
             >
-              <Sparkles className="w-4 h-4" />
-              <span className="text-sm font-medium">Why Finaro?</span>
+          
             </motion.div>
 
             <motion.h2
@@ -61,8 +60,8 @@ export function Principles(): ReactNode {
               transition={{ duration: 0.6, delay: 0.1, ease }}
               className="text-3xl sm:text-4xl lg:text-5xl font-medium font-serif leading-tight"
             >
-              Modern banking with{" "}
-              <span className="italic">security at the core</span>
+              Bridging global expertise with{" "}
+              <span className="italic">local manpower</span>
             </motion.h2>
 
             <motion.p
@@ -72,19 +71,18 @@ export function Principles(): ReactNode {
               transition={{ duration: 0.5, delay: 0.2, ease }}
               className="mt-6 text-foreground/70 leading-relaxed max-w-lg"
             >
-              From instant payments to global transfers, every feature is
-              designed to give you complete control over your finances.
+              We rebuild communities in conflict zones and disaster-prone areas, combining the expertise of multinational organisations with international suppliers to transform war-affected areas into sustainable, safe and inclusive cities.
             </motion.p>
 
             <motion.a
-              href="#"
+              href="/contact"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.3, ease }}
               className="group inline-flex items-center gap-2 mt-8 px-6 py-3 bg-foreground text-background rounded-full text-sm font-medium w-fit hover:bg-foreground/90 transition-colors"
             >
-              Open an account
+              Get in touch
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </motion.a>
           </div>
